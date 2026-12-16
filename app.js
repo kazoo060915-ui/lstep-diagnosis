@@ -7,7 +7,7 @@ const APP_CONFIG = {
   // LINE Developersで取得するLIFF ID
   liffId: '2011445361-LHNU7SmM', 
   // デプロイしたGoogle Apps Script (GAS) のウェブアプリURL
-  gasEndpointUrl: 'https://script.google.com/macros/s/AKfycbx6RGbKAQH8OOS09sQH7uN58kTS92327NUxIZXBD-gYf7-YsNJHQKnis7j1TT7bB81B/exec'
+  gasEndpointUrl: 'https://script.google.com/macros/s/AKfycbx6RGbKAQH8OOS09sQH7uN58kTS92327NUxlZXBD-gYf7-YsNJHQKnis7j1TT7bB81B/exec'
 };
 
 // 5タイプの順序定義（混合キー正規化用）
@@ -307,9 +307,11 @@ async function handleSubmit(e) {
  * スプレッドシート (GAS) へのデータ送信
  */
 function saveToSpreadsheet(payload) {
-  // CORSプリフライト回避のため text/plain または no-cors で送信
+  // CORSプリフライト回避のため text/plain と no-cors で送信
   fetch(APP_CONFIG.gasEndpointUrl, {
     method: 'POST',
+    mode: 'no-cors',
+    keepalive: true,
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify(payload)
   }).catch(err => {
